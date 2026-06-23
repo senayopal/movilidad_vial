@@ -318,7 +318,7 @@ class SopaDeLetras {
     const desc = document.getElementById('juego-tip-desc');
     
     if (tipBox && title && desc && data) {
-      title.textContent = `¡Encontraste: ${word}! 🤠`;
+      title.textContent = `¡Encontraste: ${word}! `;
       desc.textContent = `${data.message} TIP: ${data.tip}`;
       tipBox.style.display = 'block';
     }

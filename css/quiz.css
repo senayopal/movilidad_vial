@@ -99,6 +99,17 @@
   margin-bottom: 1.5rem;
 }
 
+/* Imagen de la Pregunta */
+.quiz-image {
+  width: 100%;
+  max-width: 300px;
+  height: auto;
+  border-radius: var(--border-radius-md);
+  margin: 0 auto 1.5rem;
+  display: block;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
 /* Opciones de Respuesta */
 .quiz-options-list {
   display: flex;

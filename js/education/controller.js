@@ -1,12 +1,13 @@
 class EducationController {
   constructor() {
-    this.activeStep = 0; // 0: Quiz 1, 1: Quiz 2, 2: Juego 1, 3: Quiz 3, 4: Quiz 4, 5: Completed
+    this.activeStep = 0; // 0: Quiz 1, 1: Quiz 2, 2: Juego 1, 3: Quiz 3, 4: Quiz 4, 5: Quiz 5, 6: Completed
     
     // Estados de las actividades (se resetean al recargar la página ya que no usamos localStorage)
     this.quiz1State = { actual: 0, answers: [], score: 0 };
     this.quiz2State = { actual: 0, answers: [], score: 0 };
     this.quiz3State = { actual: 0, answers: [], score: 0 };
     this.quiz4State = { actual: 0, answers: [], score: 0 };
+    this.quiz5State = { actual: 0, answers: [], score: 0 };
     
     this.juegoInstance = null;
     
@@ -15,6 +16,7 @@ class EducationController {
     this.quiz2Questions = window.quiz2Data || [];
     this.quiz3Questions = window.quiz3Data || [];
     this.quiz4Questions = window.quiz4Data || [];
+    this.quiz5Questions = window.quiz5Data || [];
   }
 
   init() {
@@ -37,6 +39,7 @@ class EducationController {
     this.quiz2State = { actual: 0, answers: [], score: 0 };
     this.quiz3State = { actual: 0, answers: [], score: 0 };
     this.quiz4State = { actual: 0, answers: [], score: 0 };
+    this.quiz5State = { actual: 0, answers: [], score: 0 };
     this.init();
   }
 
@@ -102,7 +105,9 @@ class EducationController {
       } else if (stepIdx === 4) {
         this.renderQuiz(4, 'sv-edu-view-4');
       } else if (stepIdx === 5) {
-        this.renderCompletionScreen('sv-edu-view-5');
+        this.renderQuiz(5, 'sv-edu-view-5');
+      } else if (stepIdx === 6) {
+        this.renderCompletionScreen('sv-edu-view-6');
       }
     }
   }
@@ -128,6 +133,10 @@ class EducationController {
       state = this.quiz4State;
       questions = this.quiz4Questions;
       categoryTitle = 'Quiz 4: Casos Especiales';
+    } else if (num === 5) {
+      state = this.quiz5State;
+      questions = this.quiz5Questions;
+      categoryTitle = 'Quiz 5: Señales de Tránsito';
     }
 
     const total = questions.length;
@@ -169,6 +178,7 @@ class EducationController {
         </div>
 
         <div class="quiz-question-card">
+          ${currentQ.imagen ? `<img src="${currentQ.imagen}" alt="Pregunta ${state.actual + 1}" class="quiz-image">` : ''}
           <div class="quiz-question-text">${qText}</div>
           <div class="quiz-options-list">
             ${options.map((opt, idx) => {
@@ -242,7 +252,8 @@ class EducationController {
     if (num === 1) nextStepName = 'Avanzar al Quiz 2 →';
     else if (num === 2) nextStepName = 'Avanzar a la Sopa de Letras →';
     else if (num === 3) nextStepName = 'Avanzar al Quiz 4 →';
-    else if (num === 4) nextStepName = 'Ver Resultado Final 🎉';
+    else if (num === 4) nextStepName = 'Avanzar al Quiz 5 →';
+    else if (num === 5) nextStepName = 'Ver Resultado Final ';
 
     container.innerHTML = `
       <div class="quiz-results-card">
@@ -265,6 +276,7 @@ class EducationController {
       else if (num === 2) this.activeStep = 2;
       else if (num === 3) this.activeStep = 4;
       else if (num === 4) this.activeStep = 5;
+      else if (num === 5) this.activeStep = 6;
       
       this.init();
     };
@@ -286,8 +298,8 @@ class EducationController {
   // ── CERTIFICADO / DIPLOMA ──
   renderCompletionScreen(viewId) {
     const container = document.getElementById(viewId);
-    const scoreTotal = this.quiz1State.score + this.quiz2State.score + this.quiz3State.score + this.quiz4State.score;
-    const maxScore = this.quiz1Questions.length + this.quiz2Questions.length + this.quiz3Questions.length + this.quiz4Questions.length;
+    const scoreTotal = this.quiz1State.score + this.quiz2State.score + this.quiz3State.score + this.quiz4State.score + this.quiz5State.score;
+    const maxScore = this.quiz1Questions.length + this.quiz2Questions.length + this.quiz3Questions.length + this.quiz4Questions.length + this.quiz5Questions.length;
     const scorePct = Math.round((scoreTotal / maxScore) * 100);
 
     container.innerHTML = `
@@ -307,7 +319,7 @@ class EducationController {
           </div>
           <div class="sv-edu-summary-row">
             <span>Sopa de Letras Llanera</span>
-            <strong>Completado 🤠</strong>
+            <strong>Completado</strong>
           </div>
           <div class="sv-edu-summary-row">
             <span>Quiz 3: Seguridad Activa</span>
@@ -323,7 +335,7 @@ class EducationController {
           </div>
         </div>
 
-        <button class="sv-edu-reset-btn" id="edu-btn-reset">Reiniciar Aula 🔄</button>
+        <button class="sv-edu-reset-btn" id="edu-btn-reset">Reiniciar Aula</button>
       </div>
     `;
 

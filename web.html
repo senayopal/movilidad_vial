@@ -255,11 +255,10 @@
       <div class="sv-section-tag" style="text-align:center;">Módulo Educativo</div>
       <div class="sv-section-title" style="text-align:center; margin-bottom: 1.5rem;">Aprende y Juega por la<br>Seguridad Vial</div>
       
-      <!-- Lanzadores de Actividades -->
       <div class="sv-edu-launch-grid">
         <div class="sv-edu-launch-card" onclick="window.navigateToEduStep(0)">
           <div>
-            <div class="sv-edu-launch-icon">🚦</div>
+            <img src="img/quiz1.png" alt="Quiz 1" class="sv-edu-launch-icon" />
             <div class="sv-edu-launch-title">Quiz 1</div>
             <p class="sv-edu-launch-desc">Conceptos clave de señales, velocidades y peatones.</p>
           </div>
@@ -268,7 +267,7 @@
 
         <div class="sv-edu-launch-card" onclick="window.navigateToEduStep(1)">
           <div>
-            <div class="sv-edu-launch-icon">🛑</div>
+            <img src="img/quiz2.png" alt="Quiz 2" class="sv-edu-launch-icon" />
             <div class="sv-edu-launch-title">Quiz 2</div>
             <p class="sv-edu-launch-desc">Normas avanzadas de tránsito y reglamentos.</p>
           </div>
@@ -277,7 +276,7 @@
 
         <div class="sv-edu-launch-card" onclick="window.navigateToEduStep(2)">
           <div>
-            <div class="sv-edu-launch-icon">🤠</div>
+            <img src="img/juego.png" alt="Juego" class="sv-edu-launch-icon" />
             <div class="sv-edu-launch-title">Juego</div>
             <p class="sv-edu-launch-desc">Busca las palabras llaneras de seguridad vial.</p>
           </div>
@@ -286,7 +285,7 @@
 
         <div class="sv-edu-launch-card" onclick="window.navigateToEduStep(3)">
           <div>
-            <div class="sv-edu-launch-icon">🛡️</div>
+            <img src="img/quiz3.png" alt="Quiz 3" class="sv-edu-launch-icon" />
             <div class="sv-edu-launch-title">Quiz 3</div>
             <p class="sv-edu-launch-desc">Seguridad activa, pasiva y protección vial.</p>
           </div>
@@ -295,11 +294,20 @@
 
         <div class="sv-edu-launch-card" onclick="window.navigateToEduStep(4)">
           <div>
-            <div class="sv-edu-launch-icon">⚠️</div>
+            <img src="img/quiz4.png" alt="Quiz 4" class="sv-edu-launch-icon" />
             <div class="sv-edu-launch-title">Quiz 4</div>
             <p class="sv-edu-launch-desc">Casos especiales de riesgos en Casanare.</p>
           </div>
           <button class="sv-edu-launch-btn">Comenzar Quiz 4</button>
+        </div>
+
+        <div class="sv-edu-launch-card" onclick="window.navigateToEduStep(5)">
+          <div>
+            <img src="img/quiz5.png" alt="Quiz 5" class="sv-edu-launch-icon" />
+            <div class="sv-edu-launch-title">Quiz 5</div>
+            <p class="sv-edu-launch-desc">Señales de tránsito y su significado en la vía.</p>
+          </div>
+          <button class="sv-edu-launch-btn">Comenzar Quiz 5</button>
         </div>
       </div>
 
@@ -332,6 +340,10 @@
             <div class="sv-edu-step-label">Quiz 4</div>
           </div>
           <div class="sv-edu-step locked" id="step-indicator-5">
+            <div class="sv-edu-step-num">6</div>
+            <div class="sv-edu-step-label">Quiz 5</div>
+          </div>
+          <div class="sv-edu-step locked" id="step-indicator-6">
             <div class="sv-edu-step-num">🏆</div>
             <div class="sv-edu-step-label">Diploma</div>
           </div>
@@ -341,6 +353,7 @@
         <div class="sv-edu-view-container">
           <div class="sv-edu-view active" id="sv-edu-view-0"></div>
           <div class="sv-edu-view" id="sv-edu-view-1"></div>
+          <div class="sv-edu-view" id="sv-edu-view-6"></div>
           <div class="sv-edu-view" id="sv-edu-view-2"></div>
           <div class="sv-edu-view" id="sv-edu-view-3"></div>
           <div class="sv-edu-view" id="sv-edu-view-4"></div>
@@ -363,6 +376,7 @@
   <script src="js/education/quiz2-data.js"></script>
   <script src="js/education/quiz3-data.js"></script>
   <script src="js/education/quiz4-data.js"></script>
+  <script src="js/education/quiz5-data.js"></script>
   <script src="js/education/juego1.js"></script>
   <script src="js/education/controller.js"></script>
 </body>
