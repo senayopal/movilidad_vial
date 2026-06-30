@@ -1,104 +1,70 @@
 window.quiz2Data = [
   {
-    id: 9,
-    categoria: "Primeros Auxilios Viales",
-    icono: "🚑",
-    pregunta: "Si presencias un accidente de tránsito con heridos, ¿cuál es la primera acción correcta?",
+    id: 6,
+    tipo: "opcion unica",
+    categoria: "Semaforos",
+    pregunta: "Que indica la luz amarilla del semaforo para el conductor?",
     opciones: [
-      "Mover a los heridos del lugar del accidente inmediatamente",
-      "Asegurar la escena, llamar a emergencias (123) y no mover víctimas",
-      "Tomar fotos del accidente para el seguro antes de actuar",
-      "Sacar a todos los heridos del vehículo para que respiren mejor"
+      "Acelerar para pasar antes de la roja",
+      "Prepararse para detenerse si puede hacerlo con seguridad",
+      "Parquear en la interseccion",
+      "Ignorar el semaforo si no hay trafico"
     ],
     correcta: 1,
-    explicacion: "Lo primero es ASEGURAR la escena (triángulos, luces) para evitar más accidentes, luego llamar al 123. NO mover a los heridos salvo riesgo de incendio, ya que moverlos puede agravar lesiones en columna vertebral."
+    explicacion: "La luz amarilla anuncia cambio a rojo. Se debe detener si hay distancia segura; si ya esta muy cerca, cruzar con precaucion."
+  },
+  {
+    id: 7,
+    tipo: "verdadero/falso",
+    categoria: "Color de senales",
+    pregunta: "Verdadero o falso: las senales preventivas suelen ser amarillas y advierten riesgos o condiciones de la via.",
+    opciones: ["Verdadero", "Falso"],
+    correcta: 0,
+    explicacion: "Las senales preventivas advierten peligros como curvas, cruces, peatones, pendientes o animales en la via."
+  },
+  {
+    id: 8,
+    tipo: "multiple",
+    categoria: "Primeros auxilios viales",
+    pregunta: "Si ves un accidente con heridos, que acciones son correctas?",
+    opciones: [
+      "Asegurar la zona para evitar otro choque",
+      "Llamar a emergencias",
+      "Mover a todos los heridos aunque no haya peligro",
+      "No invadir la escena ni generar aglomeracion"
+    ],
+    correctas: [0, 1, 3],
+    explicacion: "Primero se protege la escena y se llama a emergencias. No se deben mover heridos salvo riesgo inmediato como incendio."
+  },
+  {
+    id: 9,
+    tipo: "si/no",
+    categoria: "Celular",
+    pregunta: "Es seguro escribir mensajes mientras conduces si el vehiculo va despacio?",
+    opciones: ["Si", "No"],
+    correcta: 1,
+    explicacion: "No. Escribir o manipular el celular reduce la atencion y aumenta el riesgo incluso a baja velocidad."
   },
   {
     id: 10,
-    categoria: "Motocicletas",
-    icono: "🏍️",
-    pregunta: "¿Qué elementos de protección son OBLIGATORIOS para el conductor y parrillero de una motocicleta en Colombia?",
+    tipo: "opcion unica",
+    categoria: "Velocidad",
+    imagen: "img/education/img-SenalesTransito/velocidad_maxima.png",
+    alt: "Senal de velocidad maxima",
+    pregunta: "Que indica una senal circular con borde rojo y un numero en el centro?",
     opciones: [
-      "Solo casco para el conductor; el parrillero es opcional",
-      "Casco, guantes, rodilleras y coderas obligatorios siempre",
-      "Casco homologado para conductor y acompañante; chaleco reflectivo",
-      "Casco y guantes solo en vías de alta velocidad"
-    ],
-    correcta: 2,
-    explicacion: "La Ley 769 exige casco de seguridad homologado TANTO para el conductor como para el parrillero, más chaleco reflectivo con número de placa. Adicionalmente, guantes, rodilleras y botas son fuertemente recomendados."
-  },
-  {
-    id: 11,
-    categoria: "Semáforos",
-    icono: "🚥",
-    pregunta: "¿Qué debe hacer un conductor cuando la luz amarilla del semáforo se enciende?",
-    opciones: [
-      "Acelerar para cruzar antes de que cambie a roja",
-      "Prepararse para detenerse si puede hacerlo de forma segura",
-      "Mantener la velocidad actual y continuar el cruce",
-      "Detenerse en seco inmediatamente donde esté"
+      "Velocidad recomendada",
+      "Velocidad maxima permitida en ese tramo",
+      "Distancia al proximo municipio",
+      "Numero de carril obligatorio"
     ],
     correcta: 1,
-    explicacion: "La luz amarilla indica que la señal va a cambiar a roja. El conductor debe PREPARARSE para detenerse si puede hacerlo de manera segura. Solo si está demasiado cerca de la línea de stop puede continuar con precaución."
-  },
-  {
-    id: 12,
-    categoria: "Fatiga al Volante",
-    icono: "😴",
-    pregunta: "¿Cada cuántas horas de conducción continua se recomienda tomar un descanso para combatir la fatiga?",
-    opciones: [
-      "Cada 6 horas de conducción ininterrumpida",
-      "Cada 4 horas si se siente cansancio",
-      "Cada 2 horas, con pausas de al menos 15-20 minutos",
-      "Solo cuando el conductor sienta sueño fuerte"
-    ],
-    correcta: 2,
-    explicacion: "Los expertos en seguridad vial recomiendan parar cada 2 horas para descansar al menos 15-20 minutos. La fatiga al volante reduce los reflejos igual que el alcohol. Esperar a sentir sueño puede ser demasiado tarde."
-  },
-  {
-    id: 13,
-    categoria: "Velocidades en Yopal",
-    icono: "🏎️",
-    pregunta: "¿Cuál es el límite de velocidad máxima permitido dentro del perímetro urbano de Yopal según el Código Nacional de Tránsito?",
-    opciones: ["50 km/h", "80 km/h", "60 km/h", "40 km/h"],
-    correcta: 3,
-    explicacion: "En zonas urbanas el límite es 40 km/h. Respetar esta velocidad reduce drásticamente la distancia de frenado y la gravedad de los accidentes."
-  },
-  {
-    id: 14,
-    categoria: "Zonas Escolares",
-    icono: "🏫",
-    pregunta: "En zonas escolares de Yopal, ¿cuál es la velocidad máxima permitida durante el horario escolar?",
-    opciones: ["20 km/h", "30 km/h", "50 km/h", "40 km/h"],
-    correcta: 0,
-    explicacion: "En zonas escolares la velocidad máxima se reduce a 20 km/h durante el horario de entrada y salida de estudiantes, protegiendo especialmente a niños y jóvenes."
-  },
-  {
-    id: 15,
-    categoria: "Vías Nacionales",
-    icono: "🛣️",
-    pregunta: "¿Cuál es la velocidad máxima permitida en carreteras primarias intermunicipales como la vía Yopal–Aguazul?",
-    opciones: ["60 km/h", "80 km/h", "120 km/h", "100 km/h"],
-    correcta: 3,
-    explicacion: "En carreteras primarias nacionales el límite general es 100 km/h para automóviles. Sin embargo, en condiciones adversas (lluvia, niebla, noche) debe reducirse."
-  },
-  {
-    id: 16,
-    categoria: "Prioridad Peatonal",
-    icono: "🚶",
-    pregunta: "¿Qué debe hacer el conductor al acercarse a un peatón que está cruzando en un paso cebra?",
-    opciones: ["Tocar la bocina para advertirle", "Acelerar para pasar rápido", "Reducir la velocidad y ceder el paso", "Cambiar de carril sin detenerse"],
-    correcta: 2,
-    explicacion: "El peatón tiene prioridad absoluta en el paso cebra. El conductor debe reducir velocidad y detenerse si es necesario para garantizar el cruce seguro."
+    explicacion: "Las senales circulares con borde rojo son reglamentarias. Cuando tienen un numero, fijan el limite maximo de velocidad."
   }
 ];
 
 window.tipsData = [
-  "En Casanare, las motocicletas están involucradas en más del 60 % de los accidentes de tránsito reportados. Conocer las normas salva vidas.",
-  "El uso del cinturón de seguridad reduce en un 45 % el riesgo de muerte en accidentes de tránsito.",
-  "Cada año, más de 7.000 personas mueren en las vías colombianas. La mayoría de accidentes son prevenibles.",
-  "El tiempo de reacción promedio de un conductor es de 1 segundo. A 80 km/h, recorres 22 metros antes de frenar.",
-  "Conducir usando el celular multiplica por 4 el riesgo de sufrir un accidente.",
-  "El exceso de velocidad es la principal causa de muerte en carretera. Reducir 10 km/h puede salvar vidas.",
-  "En Colombia, los peatones representan el 20 % de las víctimas fatales en accidentes de tránsito."
+  "Mirar dos segundos el celular a 40 km/h equivale a recorrer mas de 20 metros casi a ciegas.",
+  "La distancia de seguridad debe aumentar con lluvia, noche, carga pesada o via en mal estado.",
+  "Las senales preventivas advierten; las reglamentarias ordenan; las informativas orientan."
 ];

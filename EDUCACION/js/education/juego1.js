@@ -237,6 +237,7 @@ class SopaDeLetras {
 
   checkForWord() {
     if (this.selectedLetters.length < 3) return;
+    if (!this.isStraightSelection()) return;
 
     const selectedText = this.selectedLetters
       .map(key => {
@@ -254,6 +255,30 @@ class SopaDeLetras {
         }
       }
     }
+  }
+
+  isStraightSelection() {
+    if (this.selectedLetters.length < 2) return true;
+
+    const coords = this.selectedLetters.map(key => {
+      const [row, col] = key.split('-').map(Number);
+      return { row, col };
+    });
+
+    const rowStep = Math.sign(coords[1].row - coords[0].row);
+    const colStep = Math.sign(coords[1].col - coords[0].col);
+
+    if (rowStep === 0 && colStep === 0) return false;
+
+    for (let i = 1; i < coords.length; i++) {
+      const expectedRow = coords[0].row + rowStep * i;
+      const expectedCol = coords[0].col + colStep * i;
+      if (coords[i].row !== expectedRow || coords[i].col !== expectedCol) {
+        return false;
+      }
+    }
+
+    return true;
   }
 
   markWordFound(word) {

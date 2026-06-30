@@ -154,6 +154,8 @@ function handleEnd(e) {
 }
 
 function checkForWordRealTime() {
+    if (!isStraightSelection()) return;
+
     const selectedText = gameState.selectedLetters.map(key => {
         const [row, col] = key.split('-');
         return gameState.puzzle[row][col];
@@ -180,6 +182,12 @@ function checkForWord() {
         return;
     }
 
+    if (!isStraightSelection()) {
+        showError("Selecciona letras consecutivas en una misma linea.");
+        clearSelection();
+        return;
+    }
+
     const selectedText = gameState.selectedLetters.map(key => {
         const [row, col] = key.split('-');
         return gameState.puzzle[row][col];
@@ -195,6 +203,30 @@ function checkForWord() {
 
     showError("¡Eso no es una palabra válida, amigo!");
     clearSelection();
+}
+
+function isStraightSelection() {
+    if (gameState.selectedLetters.length < 2) return true;
+
+    const coords = gameState.selectedLetters.map(key => {
+        const [row, col] = key.split('-').map(Number);
+        return { row, col };
+    });
+
+    const rowStep = Math.sign(coords[1].row - coords[0].row);
+    const colStep = Math.sign(coords[1].col - coords[0].col);
+
+    if (rowStep === 0 && colStep === 0) return false;
+
+    for (let i = 1; i < coords.length; i++) {
+        const expectedRow = coords[0].row + rowStep * i;
+        const expectedCol = coords[0].col + colStep * i;
+        if (coords[i].row !== expectedRow || coords[i].col !== expectedCol) {
+            return false;
+        }
+    }
+
+    return true;
 }
 
 function clearSelection() {

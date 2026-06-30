@@ -43,10 +43,12 @@
   padding: 1.5rem 2rem;
   border-bottom: 1px solid #eef0f2;
   position: relative;
+  overflow-x: auto;
+  gap: 8px;
 }
 
 .sv-edu-step {
-  flex: 1;
+  flex: 1 0 84px;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -94,6 +96,7 @@
   font-weight: 600;
   color: var(--sv-gris-oscuro);
   text-align: center;
+  line-height: 1.2;
 }
 
 /* Estados de los pasos */
@@ -217,6 +220,7 @@
 @media (max-width: 768px) {
   .sv-edu-steps {
     padding: 1rem;
+    justify-content: flex-start;
   }
   .sv-edu-step::after {
     top: 15px;
